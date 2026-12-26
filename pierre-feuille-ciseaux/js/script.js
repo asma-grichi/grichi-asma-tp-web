@@ -3,7 +3,7 @@ const MOVES = { rock: "✊", paper: "✋", scissors: "✌️" };
 const BEATS = { rock: "scissors", paper: "rock", scissors: "paper" };
 const GOAL = 3;
 const LINES = {
-  w: ["Bravo ya batal !", "Boum ! Un point pour vous.", "Bien joué, vous marquez !"],
+  w: ["Bravo  !", "Boum ! Un point pour vous.", "Bien joué, vous marquez !"],
   l: ["Yezzi ! L’ordinateur marque.", "Aïe, pas cette fois.", "L’ordinateur se moque de vous."],
   d: ["Même coup ! On recommence.", "Jumeaux ! Personne ne marque."]
 };
