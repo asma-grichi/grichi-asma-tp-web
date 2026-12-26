@@ -1,0 +1,167 @@
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--wine:#560a14;--wine2:#8a1526;--paper:#f8f0e3;--ink:#2b0d10;--red:#a3161f;--saffron:#f2b134}
+html{scroll-behavior:smooth}
+body{font-family:"Hanken Grotesk",sans-serif;background:var(--wine);color:var(--paper);line-height:1.7;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:Fraunces,serif}
+section{padding:100px 7%}
+.light{background:var(--paper);color:var(--ink)}
+.wine{background:var(--wine)}
+h2{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;margin-bottom:14px}
+.sub{opacity:.75;max-width:52ch;margin-bottom:44px}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:3px}
+
+/* Loader */
+#loader{position:fixed;inset:0;background:var(--wine);display:grid;place-content:center;justify-items:center;gap:36px;z-index:99;transition:opacity .8s,visibility .8s}
+#loader.hide{opacity:0;visibility:hidden}
+#loader p{font:800 1.6rem Fraunces,serif;color:var(--saffron)}
+
+/* Header */
+header{position:fixed;top:0;width:100%;display:flex;justify-content:space-between;align-items:center;padding:20px 7%;z-index:50;transition:.4s}
+header.scrolled{background:rgba(86,10,20,.97);padding:12px 7%;box-shadow:0 6px 30px #0006}
+.logo{font-size:1.5rem;font-weight:800;color:var(--paper);text-decoration:none}
+nav a{color:var(--paper);text-decoration:none;margin-left:30px;position:relative}
+nav a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--saffron);transition:.3s}
+nav a:hover::after{width:100%}
+#burger{display:none;background:none;border:0;color:var(--saffron);font-size:1.9rem;cursor:pointer;position:relative;z-index:2}
+
+/* Hero */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 80% 50%,var(--wine2),var(--wine) 65%)}
+.hero-content{position:relative;z-index:2;max-width:640px}
+.tag{color:var(--saffron);font-weight:600;animation:up 1s both}
+.hero h1{font-size:clamp(2.6rem,7vw,5.2rem);line-height:1.05;margin:14px 0 22px;font-weight:800;animation:up 1s .2s both}
+#typed{color:var(--saffron);border-right:3px solid var(--saffron);padding-right:6px;animation:blink .8s infinite}
+.lead{opacity:.88;margin-bottom:34px;max-width:50ch;animation:up 1s .4s both}
+.hero-content .btn{animation:up 1s .6s both}
+@keyframes up{from{opacity:0;transform:translateY(36px)}}
+@keyframes blink{50%{border-color:transparent}}
+.particles{position:absolute;inset:0;pointer-events:none}
+.particles span{position:absolute;bottom:-40px;color:var(--saffron);opacity:.4;animation:float linear infinite}
+@keyframes float{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+
+.btn{display:inline-block;padding:14px 34px;border-radius:6px;background:var(--saffron);color:var(--ink);font:600 1rem "Hanken Grotesk",sans-serif;text-decoration:none;border:2px solid var(--saffron);cursor:pointer;margin:6px 12px 6px 0;transition:.3s}
+.btn:hover{transform:translateY(-4px);box-shadow:0 12px 28px #0004}
+.btn.ghost{background:none;color:var(--saffron)}
+.btn.ghost:hover{background:var(--saffron);color:var(--ink)}
+
+/* About */
+.about{display:grid;grid-template-columns:300px 1fr;gap:70px;align-items:center;max-width:1000px;margin:auto}
+.arch{aspect-ratio:3/4;border-radius:999px 999px 0 0;background:var(--wine);border:6px solid var(--saffron);outline:3px solid var(--wine);outline-offset:6px;display:grid;place-items:center;font-size:6.5rem}
+.stats{display:flex;gap:36px;margin-top:30px;flex-wrap:wrap}
+.stats b{display:block;font:800 2.2rem Fraunces,serif;color:var(--red)}
+.stats span{font-size:.9rem;opacity:.75}
+
+/* Menu */
+@keyframes pop{from{opacity:0;transform:scale(.4) rotate(-40deg)}}
+.tabs{margin-bottom:18px;display:flex;flex-wrap:wrap}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;font:800 1.1rem Fraunces,serif;color:var(--ink);opacity:.5;padding:6px 2px;margin-right:26px;cursor:pointer;transition:.3s}
+.tabs button.on,.tabs button:hover{opacity:1;border-color:var(--red)}
+
+/* Reservation */
+.card{max-width:760px;background:#fff;border:2px solid var(--wine);box-shadow:10px 10px 0 var(--saffron);border-radius:4px;padding:40px}
+.row{display:flex;gap:18px;flex-wrap:wrap}
+.row label{flex:1;min-width:150px}
+label{display:block;margin-bottom:18px;font-weight:600;font-size:.9rem}
+input,select{width:100%;margin-top:6px;padding:13px 14px;border:1.5px solid #2b0d1066;border-radius:4px;background:var(--paper);color:var(--ink);font:inherit;transition:.3s}
+input:focus,select:focus{outline:0;border-color:var(--wine);box-shadow:0 0 0 3px #f2b13488}
+.err{color:var(--red);min-height:26px;font-weight:600}
+form .btn{background:var(--wine);border-color:var(--wine);color:var(--paper);width:100%;margin:6px 0 0}
+
+/* Modal */
+#modal{position:fixed;inset:0;background:#000b;display:grid;place-items:center;opacity:0;visibility:hidden;transition:.4s;z-index:100;padding:20px}
+#modal.open{opacity:1;visibility:visible}
+.box{background:var(--paper);color:var(--ink);border:3px solid var(--saffron);border-radius:6px;padding:40px;text-align:center;max-width:440px;transform:scale(.6);transition:.5s cubic-bezier(.2,1.6,.4,1)}
+#modal.open .box{transform:none}
+.box .btn{margin:14px 6px 0}
+.box .btn.ghost{color:var(--ink);border-color:var(--ink)}
+.ok{width:70px;height:70px;border-radius:50%;background:var(--wine);color:var(--saffron);font-size:2.4rem;display:grid;place-items:center;margin:0 auto 14px}
+
+/* Reviews */
+.reviews{position:relative;max-width:720px;min-height:190px}
+blockquote{position:absolute;inset:0;font:600 1.5rem/1.5 Fraunces,serif;opacity:0;transform:translateX(50px);transition:.9s}
+blockquote.on{opacity:1;transform:none}
+cite{display:block;margin-top:16px;color:var(--saffron);font:400 1rem "Hanken Grotesk",sans-serif}
+
+/* Footer */
+footer{background:#2b0509;padding:60px 7% 24px}
+.foot{display:flex;gap:60px;flex-wrap:wrap;margin-bottom:36px}
+footer h4{color:var(--saffron);font-family:Fraunces,serif;font-size:1.2rem}
+footer small{opacity:.55}
+
+/* Lanterns, gate, steam */
+.lamp{position:absolute;top:0;width:var(--w,64px);transform-origin:50% 0;animation:swing var(--t,4s) ease-in-out infinite;z-index:1}
+.lamp::before{content:"";display:block;width:2px;height:var(--h,90px);background:var(--saffron);margin:0 auto}
+.lamp svg{display:block;width:100%;filter:drop-shadow(0 0 18px #f2b134aa);animation:glow 2.4s ease-in-out infinite alternate}
+@keyframes swing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes glow{to{filter:drop-shadow(0 0 34px #ffcf6a)}}
+.gate{position:absolute;right:9%;bottom:0;height:min(80vh,650px);aspect-ratio:3/4.4;padding:20px 20px 0;border:5px solid var(--saffron);border-bottom:0;border-radius:999px 999px 0 0;background:repeating-conic-gradient(from 45deg,#f2b134 0 25%,#8a1526 0 50%) 0 0/26px 26px;box-shadow:0 0 90px #f2b13555;cursor:pointer}
+.door{position:relative;height:100%;border-radius:999px 999px 0 0;overflow:hidden;perspective:1200px;border:4px solid #2b0509;border-bottom:0;background:#2b0509}
+.inside{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:9%;font-size:clamp(5rem,12vw,9rem);background:radial-gradient(circle at 50% 75%,#ffb347,#c4561e 40%,#2b0509 80%)}
+.fan{position:absolute;top:7%;left:50%;width:30%;margin-left:-15%;animation:glow 2.4s ease-in-out infinite alternate}
+.leaf{position:absolute;top:0;bottom:0;width:50%;background:radial-gradient(circle,#f2b134 0 2.5px,transparent 3.5px) 0 0/28px 28px,linear-gradient(45deg,transparent 48%,#f2b13599 49% 51%,transparent 52%) 0 0/28px 28px,linear-gradient(-45deg,transparent 48%,#f2b13599 49% 51%,transparent 52%) 0 0/28px 28px,linear-gradient(#4a0a12,#2b0509);transition:transform 2.4s cubic-bezier(.65,0,.25,1)}
+.leaf::after{content:"";position:absolute;top:56%;width:26px;height:26px;border:4px solid var(--saffron);border-radius:50%;box-shadow:0 0 12px #f2b134}
+.leaf.l{left:0;transform-origin:left;border-right:2px solid var(--saffron)}
+.leaf.l::after{right:10px}
+.leaf.r{right:0;transform-origin:right;border-left:2px solid var(--saffron)}
+.leaf.r::after{left:10px}
+.gate.open .leaf.l{transform:rotateY(100deg)}
+.gate.open .leaf.r{transform:rotateY(-100deg)}
+.pot{position:relative;line-height:1;animation:bob 3s ease-in-out infinite}
+.pot-load{font-size:5rem}
+@keyframes bob{50%{transform:translateY(-12px) scale(1.04)}}
+.pot i{position:absolute;bottom:90%;left:calc(50% - 7px);width:14px;height:70px;border-radius:50%;background:linear-gradient(#fff8,#fff0);filter:blur(7px);opacity:0;animation:steam 3.2s ease-out infinite}
+.pot i:nth-child(2){left:30%;animation-delay:1s}
+.pot i:nth-child(3){left:66%;animation-delay:2s}
+@keyframes steam{20%{opacity:.8}to{transform:translateY(-90px) scaleX(2.4);opacity:0}}
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:var(--saffron);z-index:60}
+
+.reveal{opacity:0;transform:translateY(40px);transition:1s}
+.reveal.show{opacity:1;transform:none}
+
+@media(max-width:800px){
+  section{padding:80px 6%}
+  #burger{display:block}
+  nav{position:fixed;top:0;right:-100%;width:72%;height:100vh;background:var(--wine2);display:flex;flex-direction:column;justify-content:center;gap:26px;padding:0 32px;transition:.5s}
+  nav.open{right:0}
+  nav a{margin:0;font-size:1.2rem}
+  .about{grid-template-columns:1fr;gap:36px}
+  .arch{max-width:210px;font-size:5rem}
+  .card{padding:26px 20px}
+  .gate{opacity:.3;right:-12%;height:68vh}
+  .lamp{opacity:.6}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+
+/* Real photos */
+.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fan{z-index:2}
+.arch{overflow:hidden}
+.arch img{width:100%;height:100%;object-fit:cover}
+footer .credit{display:block;margin-top:6px}
+
+/* Big dish photos */
+#menu .tabs{justify-content:flex-start}
+#menu .tabs button{color:var(--cream)}
+#menu .tabs button.on,#menu .tabs button:hover{border-color:var(--saffron)}
+.dishes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:28px;max-width:1200px}
+.dish{position:relative;margin:0;aspect-ratio:4/3;overflow:hidden;background:#2b0509;border:3px solid var(--saffron);border-radius:6px;box-shadow:0 20px 40px #0008;cursor:zoom-in;animation:pop .6s both}
+.dish img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.dish:hover img,.dish:focus-visible img{transform:scale(1.12)}
+.dish figcaption{position:absolute;inset:auto 0 0 0;padding:80px 24px 20px;background:linear-gradient(transparent,#1a0307ee)}
+.dish h3{font-size:1.6rem;line-height:1.2}
+.dish p{font-size:.95rem;opacity:.9}
+.dish b{display:inline-block;margin-top:6px;color:var(--saffron);font:800 1.4rem Fraunces,serif}
+.dish.nophoto{cursor:default;background:repeating-conic-gradient(from 45deg,#3a0a12 0 25%,#2b0509 0 50%) 0 0/36px 36px}
+.dish.nophoto::before{content:"Photo à ajouter";position:absolute;top:18px;left:20px;padding:4px 12px;font-size:.85rem;color:var(--saffron);border:1px dashed var(--saffron);border-radius:20px}
+#lb{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:20px;background:#000d;opacity:0;visibility:hidden;transition:.4s;cursor:zoom-out}
+#lb.open{opacity:1;visibility:visible}
+#lb figure{margin:0;text-align:center}
+#lb img{max-width:min(94vw,1400px);max-height:80vh;border:4px solid var(--saffron);border-radius:6px;transform:scale(.85);transition:transform .5s cubic-bezier(.2,1.4,.4,1)}
+#lb.open img{transform:none}
+#lb figcaption{margin-top:14px;font:800 1.6rem Fraunces,serif;color:var(--saffron)}
+
+/* Lanterns positions and hidden SVG sprite */
+.sprite{position:absolute}
+.lamp-1{left:48%;--h:70px;--w:56px;--t:3.6s}
+.lamp-2{left:62%;--h:140px;--w:70px;--t:4.4s}
+.lamp-3{left:78%;--h:50px;--w:50px;--t:3.9s}

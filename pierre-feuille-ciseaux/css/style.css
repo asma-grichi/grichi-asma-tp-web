@@ -1,0 +1,61 @@
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--sun:#ffd23f;--tomato:#ff5a3c;--teal:#0f8b8d;--ink:#1b1b2f;--paper:#fffdf5}
+body{min-height:100vh;display:grid;place-items:center;padding:24px 14px;font-family:Nunito,sans-serif;font-weight:700;color:var(--ink);background:radial-gradient(#1b1b2f22 1.6px,transparent 1.8px) 0 0/20px 20px,var(--sun)}
+button{font-family:inherit;color:var(--ink);cursor:pointer}
+:focus-visible{outline:4px solid var(--teal);outline-offset:3px}
+
+.game{width:min(100%,640px);background:var(--paper);border:4px solid var(--ink);border-radius:22px;box-shadow:10px 10px 0 var(--ink);padding:28px 22px;text-align:center}
+h1{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;font:400 clamp(1.4rem,6vw,2.3rem) "Bagel Fat One",cursive}
+h1 span{padding:2px 14px;color:#fff;background:var(--tomato);border:3px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--ink);transform:rotate(-3deg)}
+h1 span:nth-child(2){background:var(--teal);transform:rotate(2deg)}
+h1 span:nth-child(3){background:var(--ink);transform:rotate(-2deg)}
+header p{margin-top:12px;opacity:.7}
+
+.board{display:flex;justify-content:center;align-items:center;gap:14px;margin:22px 0 6px}
+.side{min-width:120px;padding:8px 14px;background:#fff;border:3px solid var(--ink);border-radius:16px}
+.side span{display:block;font-size:.9rem}
+.side b{display:block;font:400 2.8rem/1 "Bagel Fat One",cursive;color:var(--teal)}
+.cpu b{color:var(--tomato)}
+.vs{display:grid;place-items:center;width:52px;height:52px;font:400 1.3rem "Bagel Fat One",cursive;background:var(--sun);border:3px solid var(--ink);border-radius:50%}
+.bump{animation:bump .4s}
+@keyframes bump{40%{transform:scale(1.4) rotate(-6deg)}}
+
+.arena{display:flex;justify-content:space-around;align-items:center;min-height:190px;margin:10px 0;border-radius:16px;background:repeating-linear-gradient(90deg,#0f8b8d14 0 24px,transparent 24px 48px)}
+.hand{font-size:clamp(5rem,20vw,8rem);line-height:1;user-select:none;filter:drop-shadow(0 6px 0 #1b1b2f33)}
+.flip{scale:-1 1}
+.shake{animation:shake .45s ease-in-out 3}
+.win{animation:pop .5s,jump .5s .5s 2}
+.lose{animation:pop .5s;transform:rotate(14deg);opacity:.55}
+.draw{animation:pop .5s}
+@keyframes shake{50%{transform:translateY(-34px) rotate(-12deg)}}
+@keyframes pop{from{transform:scale(.3) rotate(-40deg);opacity:0}}
+@keyframes jump{50%{transform:translateY(-26px) scale(1.15)}}
+
+#msg{min-height:40px;margin:6px 0 16px;font:400 1.5rem "Bagel Fat One",cursive}
+.picks{display:flex;gap:12px;justify-content:center}
+.picks button{flex:1;max-width:170px;display:flex;flex-direction:column;align-items:center;padding:12px 8px;font-weight:900;font-size:1.05rem;background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--ink);transition:transform .12s,box-shadow .12s,background .12s}
+.picks span{font-size:2.8rem;line-height:1.1}
+.picks small{font-weight:700;opacity:.6}
+.picks button:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink);background:var(--sun)}
+.picks button:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}
+.busy .picks button{pointer-events:none;opacity:.5}
+
+footer{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;margin-top:24px}
+#hist{display:flex;gap:6px;min-height:28px}
+#hist i{display:grid;place-items:center;width:28px;height:28px;font:900 .8rem Nunito,sans-serif;font-style:normal;border:2px solid var(--ink);border-radius:8px;animation:pop .3s}
+#hist .w{background:#8be28b}#hist .l{background:#ff9d8a}#hist .d{background:#ffe27a}
+footer button{margin-left:6px;padding:8px 14px;font-weight:900;font-size:.9rem;background:#fff;border:3px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--ink)}
+footer button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+
+#over{position:fixed;inset:0;display:grid;place-items:center;padding:20px;background:#1b1b2fcc;opacity:0;visibility:hidden;transition:.3s;z-index:20}
+#over.show{opacity:1;visibility:visible}
+.box{max-width:380px;padding:34px;text-align:center;background:var(--paper);border:4px solid var(--ink);border-radius:22px;box-shadow:10px 10px 0 var(--tomato);transform:scale(.6) rotate(-6deg);transition:.5s cubic-bezier(.2,1.6,.4,1)}
+#over.show .box{transform:none}
+#trophy{font-size:5rem;animation:jump 1s infinite}
+.box h2{margin:6px 0;font:400 2rem "Bagel Fat One",cursive}
+.box button{margin-top:20px;padding:12px 28px;font-weight:900;font-size:1.05rem;color:#fff;background:var(--tomato);border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink)}
+.conf{position:fixed;top:-30px;z-index:30;pointer-events:none;font-size:1.6rem;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+
+@media(max-width:520px){.game{padding:22px 14px}.side{min-width:96px}.picks span{font-size:2.2rem}.picks button{padding:10px 4px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

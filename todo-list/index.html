@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>To-Do List, mon journal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="book">
+  <div class="rings" aria-hidden="true"></div>
+
+  <header class="in">
+    <p class="date" id="date"></p>
+    <h1><span>Ma To-Do List</span></h1>
+    <p class="intro">Notez vos tâches, elles sont conservées après rechargement.</p>
+    <form id="form" autocomplete="off">
+      <label for="task" class="sr">Nouvelle tâche</label>
+      <input id="task" maxlength="120" placeholder="Cher journal, aujourd’hui je dois…">
+      <button class="add" type="submit">Ajouter</button>
+    </form>
+    <p id="err" role="alert"></p>
+    <div class="tabs">
+      <button data-f="all" aria-pressed="true" type="button">Toutes</button>
+      <button data-f="active" aria-pressed="false" type="button">Actives</button>
+      <button data-f="done" aria-pressed="false" type="button">Terminées</button>
+    </div>
+  </header>
+
+  <div class="sheet">
+    <ul id="list"></ul>
+    <p id="empty" hidden>Aucune tâche à afficher. La page est blanche, à vous d’écrire.</p>
+  </div>
+
+  <footer class="in foot">
+    <p id="count" aria-live="polite">0 tâche restante</p>
+    <div>
+      <button class="ghost" id="clear" type="button">Effacer les terminées</button>
+      <button class="ghost" id="sound" type="button" aria-pressed="true">🔊 Sons activés</button>
+    </div>
+  </footer>
+</main>
+<p class="credit">TP Programmation Web – ESEN</p>
+<script src="js/script.js"></script>
+</body>
+</html>

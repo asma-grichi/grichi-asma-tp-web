@@ -1,0 +1,3 @@
+Mettez votre photo ici avec le nom exact : photo.jpg
+(portrait carré de préférence, au moins 400 x 400 pixels).
+Si le fichier est absent, le site affiche vos initiales.

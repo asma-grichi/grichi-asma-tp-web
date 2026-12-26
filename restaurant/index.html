@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dar Hannibal, restaurant tunisien à Tunis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="bar"></div>
+<div id="loader"><div class="pot pot-load">🍲<i></i><i></i><i></i></div><p>Dar Hannibal</p></div>
+
+<header id="nav">
+  <a href="#home" class="logo">Dar Hannibal</a>
+  <nav id="links">
+    <a href="#about">Notre histoire</a>
+    <a href="#menu">Menu</a>
+    <a href="#game">Jeu</a>
+    <a href="#reservation">Réservation</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button id="burger" aria-label="Ouvrir le menu">☰</button>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <div class="particles" id="particles"></div>
+  <svg class="sprite" width="0" height="0" aria-hidden="true"><symbol id="fanous" viewBox="0 0 60 100"><path d="M30 4l15 24H15z" fill="#f2b134"/><path d="M15 28h30l5 42q-20 12-40 0z" fill="#f2b134" stroke="#8a1526" stroke-width="2"/><path d="M22 36h16v28q-8 6-16 0z" fill="#ffe9a8"/><path d="M26 78h8l-4 18z" fill="#f2b134"/></symbol></svg>
+  <div class="lamp lamp-1"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#fanous"/></svg></div>
+  <div class="lamp lamp-2"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#fanous"/></svg></div>
+  <div class="lamp lamp-3"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#fanous"/></svg></div>
+  <div class="gate" title="Cliquez pour ouvrir ou fermer la porte" aria-hidden="true">
+    <div class="door">
+      <div class="inside">
+        
+        
+      </div>
+      <div class="leaf l"></div><div class="leaf r"></div>
+    </div>
+  </div>
+  <div class="hero-content">
+    <p class="tag">Cuisine tunisienne à Tunis, depuis 1998</p>
+    <h1>Le goût de <span id="typed"></span></h1>
+    <p class="lead">Couscous roulé à la main, harissa pilée au mortier, poisson du jour du port de La Goulette. Réservez votre table, on s’occupe du reste.</p>
+    <a href="#reservation" class="btn">Réserver ma table</a>
+    <a href="#menu" class="btn ghost">Voir le menu</a>
+  </div>
+</section>
+
+<section id="about" class="light">
+  <div class="about reveal">
+    <div class="arch"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Nabeul_Souk_R01.jpg?width=700" alt="Le souk de Nabeul, en Tunisie" loading="lazy"></div>
+    <div>
+      <h2>Une table comme à la maison</h2>
+      <p>Chez Dar Hannibal, la harissa est pilée à la main, l’huile d’olive vient de Sfax et les épices du souk de la Médina. Chaque plat raconte un coin de Tunisie : Carthage, le Sahel, le Sud.</p>
+      <div class="stats">
+        <div><b data-n="25">0</b><span>ans de cuisine</span></div>
+        <div><b data-n="60">0</b><span>plats maison</span></div>
+        <div><b data-n="15000">0</b><span>clients heureux</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="menu" class="wine">
+  <h2>Notre menu</h2>
+  <p class="sub">Cliquez sur une photo pour l’agrandir.</p>
+  <div class="tabs" id="tabs"></div>
+  <div class="dishes" id="list"></div>
+</section>
+
+
+
+<section id="reservation" class="light">
+  <h2>Réserver une table</h2>
+  <p class="sub">Choisissez votre date, on vous confirme sur WhatsApp.</p>
+  <form id="form" class="card reveal" novalidate>
+    <div class="row">
+      <label>Nom complet<input id="name" placeholder="Mohamed Ben Ali" autocomplete="name"></label>
+      <label>Téléphone<input id="phone" placeholder="20 123 456" inputmode="tel" autocomplete="tel"></label>
+    </div>
+    <div class="row">
+      <label>Date<input type="date" id="date"></label>
+      <label>Heure<select id="time"></select></label>
+      <label>Personnes<select id="guests"></select></label>
+    </div>
+    <label>Occasion
+      <select id="occ">
+        <option>Repas entre amis</option><option>Repas en famille</option>
+        <option>Anniversaire</option><option>Dîner romantique</option><option>Repas d’affaires</option>
+      </select>
+    </label>
+    <label>Code dessert offert (facultatif)<input id="gift" placeholder="DAR-XXXX"></label>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" type="submit">Réserver ma table</button>
+  </form>
+</section>
+
+<section class="wine">
+  <h2>Ils sont passés à table</h2>
+  <div class="reviews" id="reviews"></div>
+</section>
+
+</main>
+
+<footer id="contact">
+  <div class="foot">
+    <div><h4>Adresse</h4><p>Avenue Habib Bourguiba<br>1000 Tunis</p></div>
+    <div><h4>Horaires</h4><p>Midi : 12h à 15h<br>Soir : 19h à 23h<br>Fermé le lundi</p></div>
+    <div><h4>Téléphone</h4><p>+216 20 123 456<br>contact@darhannibal.tn</p></div>
+  </div>
+  <small>© Dar Hannibal, tous droits réservés.</small>
+  <small class="credit">Photo du souk : Marc Ryckaert, via Wikimedia Commons (licence libre).</small>
+</footer>
+
+<div id="lb" role="dialog" aria-label="Photo agrandie"><figure><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure></div>
+
+<div id="modal">
+  <div class="box">
+    <div class="ok">✓</div>
+    <h3>Table prête !</h3>
+    <p id="recap"></p>
+    <a id="wa" class="btn" target="_blank" rel="noopener">Confirmer sur WhatsApp</a>
+    <button id="close" class="btn ghost" type="button">Fermer</button>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>

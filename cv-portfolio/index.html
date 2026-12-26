@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asma Grichi | CV et portfolio</title>
+<meta name="description" content="CV et portfolio d’Asma Grichi, étudiante en Business Intelligence à l’ESEN : data, développement et personnages comiques.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="loader"><b id="pct">0</b><span>%</span></div>
+<div id="bar"></div>
+<div class="cur" id="dot"></div><div class="cur ring" id="ring"></div>
+<canvas id="net" aria-hidden="true"></canvas>
+<div id="toast" role="status"></div>
+<button id="top" type="button" aria-label="Retour en haut de la page">↑</button>
+
+<header id="nav">
+  <a href="#home" class="logo">AG<span>.</span></a>
+  <nav id="links" aria-label="Navigation principale">
+    <a href="#apropos">À propos</a><a href="#formation">Formation</a><a href="#experiences">Expériences</a><a href="#competences">Compétences</a><a href="#projets">Projets</a><a href="#contact">Contact</a>
+  </nav>
+  <button id="burger" type="button" aria-label="Ouvrir le menu">☰</button>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <i class="shape s1" data-s=".12"></i><i class="shape s2" data-s="-.1"></i>
+  <div>
+    <img class="avatar" src="images/photo.jpg" alt="Portrait d’Asma Grichi" width="120" height="120">
+    <p class="hello">Bonjour, je suis</p>
+    <h1 id="name">Asma Grichi</h1>
+    <p class="role"><span id="typed"></span></p>
+    <p class="lead">Étudiante à l’ESEN, je transforme les données en décisions et je donne vie à des personnages comiques.</p>
+    <a class="btn magnet" href="#projets">Voir mes projets</a><a class="btn ghost magnet" href="#contact">Me contacter</a>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="bubble">Salut !</div>
+    <svg id="mascot" viewBox="0 0 240 270">
+      <g stroke="#15112e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+        <ellipse cx="120" cy="212" rx="58" ry="50" fill="#ff4f8b"/>
+        <g class="wave"><path d="M66 200Q30 190 28 140" fill="none"/><circle cx="28" cy="132" r="15" fill="#ffd23f"/></g>
+        <circle cx="120" cy="110" r="76" fill="#ffd23f"/>
+        <path d="M82 42Q92 8 118 34Q130 4 156 36Q182 24 166 52Q120 38 82 42Z" fill="#15112e"/>
+        <g class="eye"><ellipse cx="92" cy="106" rx="21" ry="25" fill="#fff"/><circle class="pupil" cx="92" cy="108" r="9" fill="#15112e" stroke="none"/></g>
+        <g class="eye"><ellipse cx="148" cy="106" rx="21" ry="25" fill="#fff"/><circle class="pupil" cx="148" cy="108" r="9" fill="#15112e" stroke="none"/></g>
+        <path d="M90 144Q120 184 150 144Z" fill="#15112e"/>
+        <path d="M105 162Q120 176 135 162Q120 154 105 162Z" fill="#ff4f8b" stroke="none"/>
+      </g>
+      <circle cx="66" cy="140" r="9" fill="#ff4f8b" opacity=".5"/><circle cx="174" cy="140" r="9" fill="#ff4f8b" opacity=".5"/>
+    </svg>
+    <div class="chart"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div>
+  <span>SQL ✦ Python ✦ Excel ✦ Java ✦ JavaScript ✦ After Effects ✦ Illustrator ✦ </span>
+  <span>SQL ✦ Python ✦ Excel ✦ Java ✦ JavaScript ✦ After Effects ✦ Illustrator ✦ </span>
+</div></div>
+
+<section id="apropos" class="sec"><div class="wrap">
+  <h2 class="rv">À propos</h2>
+  <div class="about">
+    <p class="rv">Je m’appelle Asma Grichi, étudiante à l’ESEN (École Supérieure de l’Économie Numérique) en Business Intelligence. Après mon bac informatique en 2025, j’ai choisi de relier deux mondes : la rigueur de la data avec SQL, Python et Excel, et la créativité du dessin et de l’animation avec Illustrator et After Effects. J’adore créer des personnages comiques qui donnent de la personnalité à mes projets.</p>
+    <div class="stats rv">
+      <div><b data-n="7">0</b><span>outils maîtrisés</span></div>
+      <div><b data-n="2">0</b><span>univers : data et créatif</span></div>
+      <div><b data-n="2025">0</b><span>bac informatique</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="formation" class="sec"><div class="wrap">
+  <h2 class="rv">Formation</h2>
+  <div class="tl rv">
+    <article><time>2025 à aujourd’hui</time><h3>ESEN, Business Intelligence</h3><p>Étudiante à l’École Supérieure de l’Économie Numérique (La Manouba) : bases de données, analyse de données et développement.</p></article>
+    <article><time>2025</time><h3>Baccalauréat, section Informatique</h3><p>Les premières bases de la programmation et de l’algorithmique.</p></article>
+  </div>
+</div></section>
+
+<section id="experiences" class="sec"><div class="wrap">
+  <h2 class="rv">Expériences</h2>
+  <div class="tl rv">
+    <article><time>2026 à aujourd’hui</time><h3>Mini-projets web, TP Programmation Web</h3><p>Réalisation de mini-projets en HTML, CSS et JavaScript (restaurant, To-Do List, Pierre-Feuille-Ciseaux), déployés avec GitHub Pages.</p></article>
+    <article><time>En parallèle</time><h3>Illustration de personnages</h3><p>Création de personnages comiques sur Adobe Illustrator.</p></article>
+  </div>
+</div></section>
+
+<section id="competences" class="sec"><div class="wrap">
+  <h2 class="rv">Compétences</h2>
+  <div class="cards">
+    <article class="card tilt rv"><span class="ico">📊</span><h3>Data et BI</h3><ul class="chips"><li>SQL</li><li>Python</li><li>Excel</li></ul></article>
+    <article class="card tilt rv"><span class="ico">💻</span><h3>Développement</h3><ul class="chips"><li>Java</li><li>JavaScript</li></ul></article>
+    <article class="card tilt rv"><span class="ico">🎨</span><h3>Création</h3><ul class="chips"><li>Adobe Illustrator</li><li>Adobe After Effects</li></ul></article>
+  </div>
+</div></section>
+
+<section id="projets" class="sec"><div class="wrap">
+  <h2 class="rv">Projets</h2>
+  <div class="cards">
+    <article class="card tilt rv"><span class="face">🍲</span><h3>Restaurant Dar Hannibal</h3><p>Site vitrine d’un restaurant tunisien : carte des plats, réservation et jeu.</p><a class="link" href="../restaurant/index.html">Voir le projet</a></article>
+    <article class="card tilt rv"><span class="face">📓</span><h3>To-Do List, version journal</h3><p>Gestion de tâches sauvegardée dans le navigateur, avec filtres et effets sonores.</p><a class="link" href="../todo-list/index.html">Voir le projet</a></article>
+    <article class="card tilt rv"><span class="face">✌️</span><h3>Pierre-Feuille-Ciseaux</h3><p>Le jeu contre l’ordinateur avec scores, historique et animations.</p><a class="link" href="../pierre-feuille-ciseaux/index.html">Voir le projet</a></article>
+    <article class="card tilt rv"><span class="face">😎</span><h3>Personnages comiques</h3><p>Création de personnages expressifs sur Adobe Illustrator : formes, couleurs et émotions.</p><a class="link" href="https://github.com/asma-grichi" target="_blank" rel="noopener">Mon GitHub</a></article>
+  </div>
+</div></section>
+
+<section id="contact" class="sec"><div class="wrap">
+  <h2 class="rv">Contact</h2>
+  <a class="mail rv" href="mailto:aa4770342@gmail.com">aa4770342@gmail.com</a>
+  <div class="rv">
+    <button class="btn magnet" id="copy" type="button">Copier l’e-mail</button>
+    <a class="btn ghost magnet" href="https://github.com/asma-grichi" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn ghost magnet" href="tel:12345678">123 456 78</a>
+  </div>
+  <form id="contact-form" class="card form rv" novalidate>
+    <label for="c-name">Nom</label>
+    <input id="c-name" name="name" autocomplete="name">
+    <label for="c-email">E-mail</label>
+    <input id="c-email" name="email" type="email" autocomplete="email">
+    <label for="c-msg">Message</label>
+    <textarea id="c-msg" name="message" rows="5"></textarea>
+    <p id="c-err" role="alert"></p>
+    <button class="btn" type="submit">Envoyer</button>
+  </form>
+</div></section>
+</main>
+
+<footer>© Asma Grichi. Fait avec passion à l’ESEN.</footer>
+<script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pierre Feuille Ciseaux</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <header>
+    <h1><span>Pierre</span><span>Feuille</span><span>Ciseaux</span></h1>
+    <p>Le premier à 3 points gagne la partie.</p>
+  </header>
+
+  <section class="board">
+    <div class="side"><span>Vous</span><b id="ys">0</b></div>
+    <div class="vs">VS</div>
+    <div class="side cpu"><span>Ordinateur</span><b id="cs">0</b></div>
+  </section>
+
+  <section class="arena" aria-hidden="true">
+    <div class="hand" id="yh">✊</div>
+    <div class="hand flip" id="ch">✊</div>
+  </section>
+
+  <p id="msg" role="status" aria-live="polite">Choisissez votre coup !</p>
+
+  <section class="picks">
+    <button data-m="rock" type="button"><span>✊</span>Pierre<small>touche P</small></button>
+    <button data-m="paper" type="button"><span>✋</span>Feuille<small>touche F</small></button>
+    <button data-m="scissors" type="button"><span>✌️</span>Ciseaux<small>touche C</small></button>
+  </section>
+
+  <footer>
+    <div id="hist" aria-label="Dernières manches"></div>
+    <p>Meilleure série : <b id="best">0</b></p>
+    <div>
+      <button id="sound" type="button">🔊 Son activé</button>
+      <button id="reset" type="button">Réinitialiser</button>
+    </div>
+  </footer>
+</main>
+
+<div id="over">
+  <div class="box">
+    <div id="trophy">🏆</div>
+    <h2 id="ot"></h2>
+    <p id="os"></p>
+    <button id="again" type="button">Rejouer</button>
+  </div>
+</div>
+<script src="js/script.js"></script>
+</body>
+</html>
