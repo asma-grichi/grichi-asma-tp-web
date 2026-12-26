@@ -4,7 +4,7 @@ const BEATS = { rock: "scissors", paper: "rock", scissors: "paper" };
 const GOAL = 3;
 const LINES = {
   w: ["Bravo  !", "Boum ! Un point pour vous.", "Bien joué, vous marquez !"],
-  l: ["Yezzi ! L’ordinateur marque.", "Aïe, pas cette fois.", "L’ordinateur se moque de vous."],
+  l: ["Mmmm ! L’ordinateur marque.", "Aïe, pas cette fois.", "L’ordinateur se moque de vous."],
   d: ["Même coup ! On recommence.", "Jumeaux ! Personne ne marque."]
 };
 const rand = a => a[Math.floor(Math.random() * a.length)];
